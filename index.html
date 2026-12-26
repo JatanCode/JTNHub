@@ -6,13 +6,14 @@
   <title>PersonalFlix</title>
   <style>
     :root {
-      --bg: #0b0d12;
-      --surface: #141821;
-      --surface-hover: #1c2230;
+      --bg: #07090f;
+      --glass: rgba(20, 25, 38, 0.55);
+      --glass-strong: rgba(15, 19, 30, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-hover: rgba(255, 255, 255, 0.18);
       --accent: #e50914;
       --text: #f3f4f6;
       --muted: #9ca3af;
-      --border: #252b3b;
     }
 
     * {
@@ -24,6 +25,11 @@
 
     body {
       background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(229, 9, 20, 0.22), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(139, 92, 246, 0.15), transparent 45%);
+      background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
     }
@@ -32,9 +38,10 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(11, 13, 18, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(10, 13, 20, 0.55);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--glass-border);
       padding: 0.85rem 1.25rem;
     }
 
@@ -49,10 +56,11 @@
     }
 
     .logo {
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       font-weight: 800;
       color: var(--text);
       text-decoration: none;
+      letter-spacing: -0.3px;
     }
 
     .logo span {
@@ -71,38 +79,61 @@
     .search-input {
       width: 100%;
       max-width: 280px;
-      padding: 0.5rem 0.85rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
+      padding: 0.52rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(10px);
       color: var(--text);
       font-size: 0.92rem;
       outline: none;
+      transition: border-color 0.2s, background 0.2s;
     }
 
     .search-input:focus {
-      border-color: var(--accent);
+      border-color: rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.1);
     }
 
     .btn-primary {
-      padding: 0.52rem 1rem;
-      border-radius: 8px;
-      border: none;
-      background: var(--accent);
+      padding: 0.54rem 1.05rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: linear-gradient(135deg, rgba(229, 9, 20, 0.92), rgba(185, 28, 28, 0.92));
       color: #fff;
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
     .btn-primary:hover {
-      opacity: 0.9;
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+
+    .btn-glass {
+      padding: 0.48rem 0.95rem;
+      border-radius: 8px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.28);
     }
 
     .filters {
       max-width: 1280px;
-      margin: 1.25rem auto 0.75rem;
+      margin: 1.25rem auto 0.85rem;
       padding: 0 1.25rem;
       display: flex;
       flex-wrap: wrap;
@@ -110,19 +141,26 @@
     }
 
     .filter-btn {
-      padding: 0.42rem 0.9rem;
+      padding: 0.42rem 0.95rem;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
       color: var(--muted);
       font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.1);
     }
 
     .filter-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: rgba(229, 9, 20, 0.85);
+      border-color: rgba(255, 255, 255, 0.2);
       color: #fff;
     }
 
@@ -134,36 +172,39 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
-      gap: 1.1rem;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 1.15rem;
     }
 
     @media (min-width: 768px) {
       .grid {
-        grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(198px, 1fr));
         gap: 1.25rem;
       }
     }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
       overflow: hidden;
       cursor: pointer;
-      transition: transform 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .card:hover {
-      transform: translateY(-3px);
-      border-color: #3f4861;
+      transform: translateY(-4px);
+      border-color: var(--glass-hover);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
     }
 
     .poster-wrap {
       position: relative;
       width: 100%;
       aspect-ratio: 2 / 3;
-      background: #1a1f2b;
+      background: rgba(255, 255, 255, 0.03);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -185,17 +226,19 @@
       position: absolute;
       top: 8px;
       left: 8px;
-      background: rgba(11, 13, 18, 0.85);
+      background: rgba(10, 12, 18, 0.65);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: #fff;
       font-size: 0.7rem;
       font-weight: 700;
-      padding: 0.18rem 0.45rem;
-      border-radius: 4px;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
       z-index: 2;
     }
 
     .card-info {
-      padding: 0.65rem;
+      padding: 0.7rem 0.75rem;
     }
 
     .card-title {
@@ -209,15 +252,17 @@
     .card-meta {
       font-size: 0.78rem;
       color: var(--muted);
-      margin-top: 0.15rem;
+      margin-top: 0.18rem;
     }
 
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
       padding: 5rem 1rem;
-      border: 1px dashed var(--border);
-      border-radius: 12px;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border: 1px dashed var(--glass-border);
+      border-radius: 16px;
       color: var(--muted);
     }
 
@@ -226,12 +271,13 @@
       font-size: 1rem;
     }
 
-    /* Modals */
+    /* Glass Modals */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.82);
-      backdrop-filter: blur(4px);
+      background: rgba(3, 5, 10, 0.65);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -244,20 +290,24 @@
     }
 
     .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      background: var(--glass-strong);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
       width: 100%;
       max-width: 520px;
       max-height: 92vh;
       overflow-y: auto;
       position: relative;
-      padding: 1.25rem;
+      padding: 1.35rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
 
     .modal.wide {
-      max-width: 760px;
+      max-width: 780px;
       padding: 0;
+      overflow: hidden;
     }
 
     .close-btn {
@@ -265,18 +315,19 @@
       top: 10px;
       right: 12px;
       z-index: 10;
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      border: none;
-      background: rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(8px);
       color: #fff;
       font-size: 1.2rem;
       cursor: pointer;
     }
 
     .modal h2 {
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       margin-bottom: 1rem;
     }
 
@@ -286,7 +337,7 @@
 
     .form-group label {
       display: block;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--muted);
       margin-bottom: 0.3rem;
     }
@@ -295,13 +346,18 @@
     .form-group select,
     .form-group textarea {
       width: 100%;
-      padding: 0.55rem 0.75rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
+      padding: 0.56rem 0.78rem;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.06);
       color: var(--text);
       font-size: 0.92rem;
       outline: none;
+    }
+
+    .form-group select option {
+      background: #111520;
+      color: var(--text);
     }
 
     .form-row {
@@ -325,22 +381,25 @@
     }
 
     .detail-body {
-      padding: 1.25rem;
+      padding: 1.35rem;
     }
 
     .detail-actions {
       display: flex;
+      flex-wrap: wrap;
       gap: 0.6rem;
-      margin-top: 1rem;
+      margin-top: 1.1rem;
     }
 
     .btn-danger {
-      padding: 0.45rem 0.9rem;
+      padding: 0.48rem 0.95rem;
       border-radius: 8px;
-      border: 1px solid #7f1d1d;
-      background: #450a0a;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      background: rgba(127, 29, 29, 0.45);
+      backdrop-filter: blur(8px);
       color: #fecaca;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
+      font-weight: 600;
       cursor: pointer;
     }
   </style>
@@ -367,12 +426,12 @@
     <div class="grid" id="grid"></div>
   </main>
 
-  <!-- Add / Upload Modal -->
-  <div class="overlay" id="addOverlay">
+  <!-- Add / Edit Modal -->
+  <div class="overlay" id="formOverlay">
     <div class="modal">
-      <button class="close-btn" id="closeAddBtn">×</button>
-      <h2>Add Movie / Series</h2>
-      <form id="addForm">
+      <button class="close-btn" id="closeFormBtn">×</button>
+      <h2 id="formHeading">Add Movie / Series</h2>
+      <form id="itemForm">
         <div class="form-group">
           <label>Title *</label>
           <input type="text" id="titleInput" required placeholder="Enter title" />
@@ -409,14 +468,14 @@
           <input type="url" id="posterUrlInput" placeholder="https://..." />
         </div>
         <div class="form-group">
-          <label>Video URL / YouTube Embed Link (optional)</label>
-          <input type="url" id="videoUrlInput" placeholder="https://www.youtube.com/embed/..." />
+          <label>Video / YouTube Link (normal or embed URL, or videos/file.mp4)</label>
+          <input type="text" id="videoUrlInput" placeholder="https://www.youtube.com/watch?v=... or .mp4" />
         </div>
         <div class="form-group">
           <label>Description</label>
           <textarea id="descInput" rows="3" placeholder="Short note or synopsis..."></textarea>
         </div>
-        <button type="submit" class="btn-primary" style="width:100%;">Save to Library</button>
+        <button type="submit" class="btn-primary" id="submitBtn" style="width:100%;">Save to Library</button>
       </form>
     </div>
   </div>
@@ -429,8 +488,9 @@
       <div class="detail-body">
         <h2 id="detailTitle"></h2>
         <div id="detailMeta" style="color:var(--muted); font-size:0.86rem; margin-bottom:0.75rem;"></div>
-        <p id="detailDesc" style="color:#d1d5db; font-size:0.94rem; line-height:1.55;"></p>
+        <p id="detailDesc" style="color:#e5e7eb; font-size:0.94rem; line-height:1.55;"></p>
         <div class="detail-actions">
+          <button class="btn-glass" id="editBtn">Edit Entry</button>
           <button class="btn-danger" id="deleteBtn">Delete Entry</button>
         </div>
       </div>
@@ -443,15 +503,18 @@
     let currentFilter = "all";
     let searchQuery = "";
     let activeId = null;
+    let editingId = null;
 
     const grid = document.getElementById("grid");
     const searchInput = document.getElementById("searchInput");
     const filterBtns = document.querySelectorAll(".filter-btn");
 
-    const addOverlay = document.getElementById("addOverlay");
+    const formOverlay = document.getElementById("formOverlay");
+    const formHeading = document.getElementById("formHeading");
+    const submitBtn = document.getElementById("submitBtn");
     const openAddBtn = document.getElementById("openAddBtn");
-    const closeAddBtn = document.getElementById("closeAddBtn");
-    const addForm = document.getElementById("addForm");
+    const closeFormBtn = document.getElementById("closeFormBtn");
+    const itemForm = document.getElementById("itemForm");
 
     const detailOverlay = document.getElementById("detailOverlay");
     const closeDetailBtn = document.getElementById("closeDetailBtn");
@@ -459,10 +522,20 @@
     const detailTitle = document.getElementById("detailTitle");
     const detailMeta = document.getElementById("detailMeta");
     const detailDesc = document.getElementById("detailDesc");
+    const editBtn = document.getElementById("editBtn");
     const deleteBtn = document.getElementById("deleteBtn");
 
     function saveItems() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    }
+
+    function normalizeVideoUrl(url) {
+      if (!url) return "";
+      const watchMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      if (watchMatch) {
+        return `https://www.youtube.com/embed/${watchMatch[1]}`;
+      }
+      return url;
     }
 
     function render() {
@@ -502,12 +575,40 @@
     }
 
     function openAdd() {
-      addOverlay.classList.add("open");
+      editingId = null;
+      formHeading.textContent = "Add Movie / Series";
+      submitBtn.textContent = "Save to Library";
+      itemForm.reset();
+      formOverlay.classList.add("open");
     }
 
-    function closeAdd() {
-      addOverlay.classList.remove("open");
-      addForm.reset();
+    function openEdit(id) {
+      const item = items.find(x => x.id === id);
+      if (!item) return;
+
+      closeDetail();
+      editingId = id;
+      formHeading.textContent = "Edit Entry";
+      submitBtn.textContent = "Update Entry";
+
+      document.getElementById("titleInput").value = item.title || "";
+      document.getElementById("typeInput").value = item.type || "movie";
+      document.getElementById("yearInput").value = item.year || "";
+      document.getElementById("qualityInput").value = item.quality || "";
+      document.getElementById("genreInput").value = item.genre || "";
+      document.getElementById("posterUrlInput").value =
+        item.poster && !item.poster.startsWith("data:") ? item.poster : "";
+      document.getElementById("posterFileInput").value = "";
+      document.getElementById("videoUrlInput").value = item.videoUrl || "";
+      document.getElementById("descInput").value = item.desc || "";
+
+      formOverlay.classList.add("open");
+    }
+
+    function closeForm() {
+      formOverlay.classList.remove("open");
+      itemForm.reset();
+      editingId = null;
     }
 
     function openDetail(id) {
@@ -521,12 +622,13 @@
         .join(" • ");
       detailDesc.textContent = item.desc || "No description added.";
 
-      if (item.videoUrl) {
+      const src = normalizeVideoUrl(item.videoUrl);
+      if (src) {
         playerWrap.style.display = "block";
-        if (item.videoUrl.endsWith(".mp4") || item.videoUrl.endsWith(".webm")) {
-          playerWrap.innerHTML = `<video src="${item.videoUrl}" controls></video>`;
+        if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(src)) {
+          playerWrap.innerHTML = `<video src="${src}" controls></video>`;
         } else {
-          playerWrap.innerHTML = `<iframe src="${item.videoUrl}" allowfullscreen></iframe>`;
+          playerWrap.innerHTML = `<iframe src="${src}" allowfullscreen></iframe>`;
         }
       } else {
         playerWrap.style.display = "none";
@@ -551,17 +653,20 @@
       });
     }
 
-    addForm.addEventListener("submit", async (e) => {
+    itemForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const fileInput = document.getElementById("posterFileInput");
-      let poster = document.getElementById("posterUrlInput").value.trim();
+      const urlInput = document.getElementById("posterUrlInput").value.trim();
+
+      const existing = editingId ? items.find(x => x.id === editingId) : null;
+      let poster = urlInput || (existing ? existing.poster : "");
 
       if (fileInput.files && fileInput.files[0]) {
         poster = await readFileAsDataURL(fileInput.files[0]);
       }
 
-      const newItem = {
-        id: Date.now().toString(),
+      const entryData = {
+        id: editingId || Date.now().toString(),
         title: document.getElementById("titleInput").value.trim(),
         type: document.getElementById("typeInput").value,
         year: document.getElementById("yearInput").value.trim(),
@@ -572,10 +677,19 @@
         desc: document.getElementById("descInput").value.trim()
       };
 
-      items.unshift(newItem);
+      if (editingId) {
+        items = items.map(x => (x.id === editingId ? entryData : x));
+      } else {
+        items.unshift(entryData);
+      }
+
       saveItems();
       render();
-      closeAdd();
+      closeForm();
+    });
+
+    editBtn.addEventListener("click", () => {
+      if (activeId) openEdit(activeId);
     });
 
     deleteBtn.addEventListener("click", () => {
@@ -587,11 +701,11 @@
     });
 
     openAddBtn.addEventListener("click", openAdd);
-    closeAddBtn.addEventListener("click", closeAdd);
+    closeFormBtn.addEventListener("click", closeForm);
     closeDetailBtn.addEventListener("click", closeDetail);
 
-    addOverlay.addEventListener("click", (e) => {
-      if (e.target === addOverlay) closeAdd();
+    formOverlay.addEventListener("click", (e) => {
+      if (e.target === formOverlay) closeForm();
     });
     detailOverlay.addEventListener("click", (e) => {
       if (e.target === detailOverlay) closeDetail();
